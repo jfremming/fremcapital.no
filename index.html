@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frem Capital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0e17;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2332;
+            --border: #1e293b;
+            --text: #c8ceda;
+            --text-dim: #94a3b8;
+            --accent: #3b82f6;
+            --accent-dim: #1e3a5f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .logo span { color: var(--text); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links .btn-login {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-links .btn-login:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 2rem;
+        }
+        .hero-content {
+            max-width: 700px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            line-height: 1.15;
+        }
+        .hero h1 strong { font-weight: 600; }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            max-width: 620px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        .hero-line {
+            width: 48px;
+            height: 2px;
+            background: var(--accent);
+            margin: 0 auto 2rem;
+        }
+
+        /* ── Sections ── */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+        section h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+        section .subtitle {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ── Strategy cards ── */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: #2a3a4f;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.65;
+        }
+        .card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ── Key facts ── */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .fact {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .fact-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+        .fact-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* ── Contact ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .contact-info p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contact-info a:hover { text-decoration: underline; }
+        .contact-detail {
+            margin-bottom: 1.5rem;
+        }
+        .contact-detail .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            margin-bottom: 0.3rem;
+        }
+        .contact-detail .value {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        /* ── Divider ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0;
+        }
+
+        /* ── Footer ── */
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+        footer a { color: var(--text-dim); text-decoration: none; }
+
+        /* ── Disclaimer ── */
+        .disclaimer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .disclaimer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            font-size: 0.75rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { gap: 1rem; }
+            .nav-links a:not(.btn-login) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">FREM<span>CAPITAL</span></a>
+        <div class="nav-links">
+            <a href="#contact">Contact</a>
+            <a href="https://dashboard.fremcapital.no" class="btn-login">Investor Login</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1><strong>Frem Capital</strong></h1>
+        <p>Frem Capital is a long/short family office investing with a long-term, value-oriented mindset. Through deep fundamental research and disciplined valuation work, we go long durable businesses trading at a meaningful discount to intrinsic value and short those whose fundamentals or valuations we believe the market has yet to reckon with.</p>
+    </div>
+</div>
+
+<hr class="divider">
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p class="subtitle">For inquiries about the fund or investor access.</p>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="contact-detail">
+                <div class="label">Email</div>
+                <div class="value"><a href="mailto:jf@fremcapital.no">jf@fremcapital.no</a></div>
+            </div>
+            <div class="contact-detail">
+                <div class="label">X / Twitter</div>
+                <div class="value"><a href="https://x.com/JFremming" target="_blank">@JFremming</a></div>
+            </div>
+        </div>
+        <div class="contact-info">
+            <div class="contact-detail">
+                <div class="label">Investor Portal</div>
+                <div class="value">Existing investors can access the portfolio dashboard through the <a href="https://dashboard.fremcapital.no">Investor Login</a>.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="disclaimer">
+    <div class="disclaimer-inner">
+        This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities. Past performance is not indicative of future results. Investment in the fund involves risk, including the possible loss of principal. This material is intended for qualified investors only.
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 Frem Capital. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
