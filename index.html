@@ -10,14 +10,14 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #0a0e17;
-            --bg-card: #111827;
-            --bg-card-hover: #1a2332;
-            --border: #1e293b;
-            --text: #c8ceda;
-            --text-dim: #94a3b8;
-            --accent: #3b82f6;
-            --accent-dim: #1e3a5f;
+            --bg: #fafafa;
+            --bg-card: #f3f4f6;
+            --border: #e5e7eb;
+            --text: #1a2332;
+            --text-dim: #6b7280;
+            --navy: #0f1e33;
+            --navy-light: #1f3050;
+            --accent: #0f1e33;
         }
 
         body {
@@ -34,7 +34,7 @@
             top: 0;
             width: 100%;
             z-index: 100;
-            background: rgba(10, 14, 23, 0.85);
+            background: rgba(250, 250, 250, 0.9);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
         }
@@ -47,14 +47,23 @@
             align-items: center;
             justify-content: space-between;
         }
-        .logo {
-            font-size: 1.15rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            color: var(--text);
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
             text-decoration: none;
         }
-        .logo span { color: var(--text); }
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+        .nav-logo-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--navy);
+            text-transform: uppercase;
+        }
         .nav-links { display: flex; gap: 2rem; align-items: center; }
         .nav-links a {
             color: var(--text-dim);
@@ -66,16 +75,21 @@
         }
         .nav-links a:hover { color: var(--text); }
         .nav-links .btn-login {
-            color: var(--accent);
-            border: 1px solid var(--accent);
+            color: var(--navy);
+            border: 1px solid var(--navy);
             padding: 0.4rem 1.2rem;
             border-radius: 6px;
             font-weight: 500;
             transition: all 0.2s;
         }
         .nav-links .btn-login:hover {
-            background: var(--accent);
+            background: var(--navy);
             color: #fff;
+        }
+
+        /* ── Logo SVG ── */
+        .logo-svg {
+            display: block;
         }
 
         /* ── Hero ── */
@@ -90,103 +104,46 @@
             max-width: 700px;
             text-align: center;
         }
-        .hero h1 {
-            font-size: 3.2rem;
-            font-weight: 300;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
-            line-height: 1.15;
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
         }
-        .hero h1 strong { font-weight: 600; }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            margin-bottom: 2rem;
+            line-height: 1.15;
+            color: var(--navy);
+            text-transform: uppercase;
+        }
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             color: var(--text-dim);
             max-width: 620px;
             margin: 0 auto 2.5rem;
-            line-height: 1.7;
+            line-height: 1.8;
             text-align: justify;
-        }
-        .hero-line {
-            width: 48px;
-            height: 2px;
-            background: var(--accent);
-            margin: 0 auto 2rem;
         }
 
         /* ── Sections ── */
         section {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 6rem 2rem;
+            padding: 5rem 2rem;
         }
         section h2 {
-            font-size: 1.6rem;
+            font-size: 1.4rem;
             font-weight: 500;
             margin-bottom: 0.75rem;
-            letter-spacing: -0.01em;
+            letter-spacing: 0.02em;
+            color: var(--navy);
         }
         section .subtitle {
             color: var(--text-dim);
             font-size: 0.95rem;
             margin-bottom: 3rem;
-        }
-
-        /* ── Strategy cards ── */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: background 0.2s, border-color 0.2s;
-        }
-        .card:hover {
-            background: var(--bg-card-hover);
-            border-color: #2a3a4f;
-        }
-        .card h3 {
-            font-size: 1.05rem;
-            font-weight: 500;
-            margin-bottom: 0.75rem;
-            color: var(--text);
-        }
-        .card p {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            line-height: 1.65;
-        }
-        .card-icon {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* ── Key facts ── */
-        .facts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-        .fact {
-            text-align: center;
-            padding: 1.5rem;
-        }
-        .fact-value {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 0.3rem;
-        }
-        .fact-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
         }
 
         /* ── Contact ── */
@@ -196,13 +153,8 @@
             gap: 3rem;
             align-items: start;
         }
-        .contact-info p {
-            color: var(--text-dim);
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
         .contact-info a {
-            color: var(--accent);
+            color: var(--navy);
             text-decoration: none;
         }
         .contact-info a:hover { text-decoration: underline; }
@@ -237,7 +189,6 @@
             color: var(--text-dim);
             font-size: 0.8rem;
         }
-        footer a { color: var(--text-dim); text-decoration: none; }
 
         /* ── Disclaimer ── */
         .disclaimer {
@@ -250,13 +201,13 @@
             max-width: 1100px;
             margin: 0 auto;
             font-size: 0.75rem;
-            color: #64748b;
+            color: #9ca3af;
             line-height: 1.6;
         }
 
         /* ── Responsive ── */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
+            .hero h1 { font-size: 1.8rem; }
             .contact-grid { grid-template-columns: 1fr; }
             .nav-links { gap: 1rem; }
             .nav-links a:not(.btn-login) { display: none; }
@@ -267,7 +218,9 @@
 
 <nav>
     <div class="nav-inner">
-        <a href="#" class="logo">FREM<span>CAPITAL</span></a>
+        <a href="#" class="nav-logo">
+            <span class="nav-logo-text">Frem Capital</span>
+        </a>
         <div class="nav-links">
             <a href="#contact">Contact</a>
             <a href="https://dashboard.fremcapital.no" class="btn-login">Investor Login</a>
@@ -277,7 +230,7 @@
 
 <div class="hero">
     <div class="hero-content">
-        <h1><strong>Frem Capital</strong></h1>
+        <h1>Frem Capital</h1>
         <p>Frem Capital is a long/short family office investing with a long-term, value-oriented mindset. Through deep fundamental research and disciplined valuation work, we go long durable businesses trading at a meaningful discount to intrinsic value and short those whose fundamentals or valuations we believe the market has yet to reckon with.</p>
     </div>
 </div>
